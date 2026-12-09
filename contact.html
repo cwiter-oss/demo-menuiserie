@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact et devis – L'Établi Imaginaire, menuisier (démo)</title>
+  <meta name="description" content="Contacter un menuisier fictif à Perros-Guirec : téléphone, adresse, horaires et formulaire de demande de devis (site de démonstration).">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <div class="bandeau-demo" role="note">
+    Site de démonstration – entreprise fictive réalisée par Tom pour son portfolio.
+  </div>
+
+  <!-- ========== EN-TÊTE ========== -->
+  <header class="entete">
+    <div class="conteneur entete__ligne">
+      <a class="logo" href="index.html">L'Établi <span>Imaginaire</span></a>
+      <nav aria-label="Menu principal">
+        <ul class="menu">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="realisations.html">Réalisations</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="titre-page">
+      <div class="conteneur">
+        <h1>Contact et demande de devis</h1>
+        <p>Appelez-nous ou décrivez votre projet : nous vous rappelons pour fixer une visite.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <!-- 2 colonnes sur PC : coordonnées à gauche, formulaire à droite -->
+      <div class="conteneur deux-colonnes contact-grille">
+
+        <!-- ===== Colonne 1 : coordonnées ===== -->
+        <div>
+          <h2 class="titre-trait">Coordonnées</h2>
+          <address>
+            L'Établi Imaginaire<br>
+            2 rue de l'Exemple<br>
+            22700 Perros-Guirec
+          </address>
+          <p>
+            Téléphone : <a href="tel:+33261915678">02 61 91 56 78</a><br>
+            E-mail : <a href="mailto:contact@example.com">contact@example.com</a>
+          </p>
+          <!-- Lien Google Maps. Pour un vrai client : mettre le lien de SA fiche Google. -->
+          <p>
+            <a class="bouton bouton--contour" href="https://www.google.com/maps/search/?api=1&amp;query=Perros-Guirec"
+               target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+          </p>
+
+          <h2 class="titre-trait">Horaires de l'atelier</h2>
+          <table class="horaires">
+            <caption class="visuellement-cache">Horaires de l'atelier</caption>
+            <tbody>
+              <tr><th scope="row">Lundi – Vendredi</th><td>8 h 00 – 12 h 00 et 13 h 30 – 17 h 30</td></tr>
+              <tr><th scope="row">Samedi</th><td>Sur rendez-vous</td></tr>
+              <tr><th scope="row">Dimanche</th><td>Fermé</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ===== Colonne 2 : formulaire ===== -->
+        <div>
+          <h2 class="titre-trait">Décrire votre projet</h2>
+
+          <!-- DÉMO : ce formulaire n'envoie rien (le petit script en bas l'empêche).
+               Pour un vrai client, il faudra un service d'envoi (à voir ensemble). -->
+          <form class="formulaire" id="formulaire-contact" action="#" method="post">
+            <!-- Chaque champ a un <label> relié par for/id : on peut cliquer sur le texte,
+                 et les lecteurs d'écran lisent le nom du champ -->
+            <div class="champ">
+              <label for="nom">Nom</label>
+              <input id="nom" name="nom" type="text" autocomplete="name" required>
+            </div>
+            <div class="champ">
+              <label for="telephone">Téléphone</label>
+              <!-- type="tel" : ouvre le clavier numérique sur téléphone -->
+              <input id="telephone" name="telephone" type="tel" autocomplete="tel" required>
+            </div>
+            <div class="champ">
+              <label for="email">E-mail (facultatif)</label>
+              <input id="email" name="email" type="email" autocomplete="email">
+            </div>
+            <div class="champ">
+              <label for="commune">Commune des travaux</label>
+              <input id="commune" name="commune" type="text" autocomplete="address-level2">
+            </div>
+            <div class="champ">
+              <label for="message">Votre projet</label>
+              <textarea id="message" name="message" aria-describedby="aide-message" required></textarea>
+              <p class="aide" id="aide-message">Par exemple : type de travaux, dimensions, délai souhaité.</p>
+            </div>
+
+            <!-- Mention RGPD OBLIGATOIRE dès qu'un formulaire collecte des données -->
+            <p class="mention-rgpd">
+              Les informations saisies servent uniquement à répondre à votre demande.
+              Elles ne sont ni vendues ni transmises à des tiers et sont conservées
+              au maximum 3 ans. Vous pouvez demander leur consultation ou leur suppression
+              à <a href="mailto:contact@example.com">contact@example.com</a>.
+              Voir les <a href="mentions-legales.html">mentions légales</a>.
+            </p>
+
+            <!-- Un vrai <button> (et pas un lien) pour envoyer le formulaire -->
+            <button class="bouton bouton--plein" type="submit">Envoyer ma demande</button>
+
+            <!-- Zone où s'affiche le message de démo. role="status" : le lecteur d'écran
+                 lit le texte dès qu'il apparaît. "hidden" = caché au départ. -->
+            <p class="message-demo" id="message-demo" role="status" hidden>
+              Ceci est un site de démonstration : votre message n'a pas été envoyé.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <p>© 2026 L'Établi Imaginaire – entreprise fictive, site de démonstration.</p>
+      <p>
+        <a href="mentions-legales.html">Mentions légales</a> ·
+        Site réalisé par Tom ([À COMPLÉTER : lien vers ta page « Tom – sites web »])
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===== Petit script de démo (le seul JavaScript du site) =====
+       Quand on clique sur « Envoyer », le navigateur vérifie d'abord les champs
+       obligatoires (required). Si tout est rempli, ce script :
+       1. bloque l'envoi (preventDefault),
+       2. affiche le message « site de démonstration »,
+       3. vide le formulaire. -->
+  <script>
+    const formulaire = document.getElementById("formulaire-contact");
+    const messageDemo = document.getElementById("message-demo");
+
+    formulaire.addEventListener("submit", function (evenement) {
+      evenement.preventDefault();   // 1. on n'envoie rien
+      messageDemo.hidden = false;   // 2. on montre le message
+      formulaire.reset();           // 3. on vide les champs
+    });
+  </script>
+</body>
+</html>

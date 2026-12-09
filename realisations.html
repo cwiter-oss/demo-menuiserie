@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Chaque page a son propre titre et sa propre description -->
+  <title>Réalisations – L'Établi Imaginaire, menuisier (démo)</title>
+  <meta name="description" content="Galerie de démonstration : escaliers, cuisines, dressings, fenêtres, terrasses et meubles sur mesure d'un menuisier fictif du Trégor.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <div class="bandeau-demo" role="note">
+    Site de démonstration – entreprise fictive réalisée par Tom pour son portfolio.
+  </div>
+
+  <!-- ========== EN-TÊTE (même code que sur index.html) ========== -->
+  <header class="entete">
+    <div class="conteneur entete__ligne">
+      <a class="logo" href="index.html">L'Établi <span>Imaginaire</span></a>
+      <nav aria-label="Menu principal">
+        <ul class="menu">
+          <li><a href="index.html">Accueil</a></li>
+          <!-- Ici, c'est « Réalisations » qui porte aria-current -->
+          <li><a href="realisations.html" aria-current="page">Réalisations</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <!-- ========== TITRE DE LA PAGE ========== -->
+    <div class="titre-page">
+      <div class="conteneur">
+        <h1>Nos réalisations</h1>
+        <p>Quelques exemples de travaux. Pour un vrai client, on mettra ici ses propres photos de chantier, avec son accord.</p>
+      </div>
+    </div>
+
+    <!-- ========== GALERIE : 6 images avec légende ========== -->
+    <section class="section" aria-label="Galerie de réalisations">
+      <div class="conteneur">
+        <ul class="galerie">
+          <!-- figure + figcaption = une image et sa légende liées entre elles -->
+          <li>
+            <figure>
+              <!-- loading="lazy" : l'image se charge seulement quand on s'en approche -->
+              <img src="images/escalier.svg" width="800" height="600" loading="lazy"
+                   alt="Illustration d'un escalier en bois (emplacement photo)">
+              <figcaption><strong>Escalier quart tournant</strong> Exemple de légende : essence de bois, commune.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img src="images/cuisine.svg" width="800" height="600" loading="lazy"
+                   alt="Illustration d'une cuisine en bois (emplacement photo)">
+              <figcaption><strong>Cuisine sur mesure</strong> Exemple de légende : façades, plan de travail.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img src="images/dressing.svg" width="800" height="600" loading="lazy"
+                   alt="Illustration d'un placard dressing (emplacement photo)">
+              <figcaption><strong>Placard et dressing</strong> Exemple de légende : aménagement sous pente.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img src="images/fenetre.svg" width="800" height="600" loading="lazy"
+                   alt="Illustration d'une fenêtre en bois (emplacement photo)">
+              <figcaption><strong>Fenêtres en bois</strong> Exemple de légende : remplacement à l'identique.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img src="images/terrasse.svg" width="800" height="600" loading="lazy"
+                   alt="Illustration d'une terrasse en bois (emplacement photo)">
+              <figcaption><strong>Terrasse</strong> Exemple de légende : surface, type de lames.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img src="images/meuble.svg" width="800" height="600" loading="lazy"
+                   alt="Illustration d'un meuble à tiroirs (emplacement photo)">
+              <figcaption><strong>Meuble sur mesure</strong> Exemple de légende : usage, dimensions.</figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== APPEL À L'ACTION ========== -->
+    <section class="section section--lin appel">
+      <div class="conteneur">
+        <h2>Envie d'un projet similaire ?</h2>
+        <div class="boutons">
+          <a class="bouton bouton--plein" href="contact.html">Demander un devis</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <p>© 2026 L'Établi Imaginaire – entreprise fictive, site de démonstration.</p>
+      <p>
+        <a href="mentions-legales.html">Mentions légales</a> ·
+        Site réalisé par Tom ([À COMPLÉTER : lien vers ta page « Tom – sites web »])
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

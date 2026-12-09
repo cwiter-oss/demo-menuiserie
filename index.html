@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<!-- Langue de la page : français (aide les lecteurs d'écran et Google) -->
+<html lang="fr">
+<head>
+  <!-- Encodage des caractères : indispensable pour les accents -->
+  <meta charset="UTF-8">
+  <!-- Adapte la page à la largeur de l'écran (téléphone, tablette, PC) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Titre de l'onglet et des résultats Google (≈ 60 caractères max) -->
+  <title>L'Établi Imaginaire – Menuisier à Perros-Guirec (démo)</title>
+  <!-- Description sous le titre dans Google (≈ 155 caractères max) -->
+  <meta name="description" content="Site de démonstration réalisé par Tom : menuisier fictif à Perros-Guirec. Escaliers, cuisines, placards, fenêtres et terrasses sur mesure dans le Trégor.">
+  <!-- Démo : on demande à Google de ne pas indexer ce faux commerce -->
+  <meta name="robots" content="noindex">
+
+  <!-- Feuille de style commune aux 4 pages -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Données structurées (JSON-LD) : fiche d'identité de l'entreprise pour Google.
+       Toutes les infos sont FICTIVES (site de démonstration).
+       On ne les met que sur la page d'accueil. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "L'Établi Imaginaire (démo)",
+    "description": "Menuisier fictif – site de démonstration.",
+    "telephone": "+33261915678",
+    "email": "contact@example.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "2 rue de l'Exemple",
+      "addressLocality": "Perros-Guirec",
+      "postalCode": "22700",
+      "addressCountry": "FR"
+    },
+    "areaServed": ["Perros-Guirec", "Lannion", "Trégastel", "Pleumeur-Bodou", "Trébeurden"],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "08:00",
+        "closes": "12:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "13:30",
+        "closes": "17:30"
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <!-- Lien caché qui apparaît au clavier (touche Tab) : accessibilité -->
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- Bandeau qui indique clairement que c'est une démo -->
+  <div class="bandeau-demo" role="note">
+    Site de démonstration – entreprise fictive réalisée par Tom pour son portfolio.
+  </div>
+
+  <!-- ========== EN-TÊTE : nom + menu (identique sur toutes les pages) ========== -->
+  <header class="entete">
+    <div class="conteneur entete__ligne">
+      <a class="logo" href="index.html">L'Établi <span>Imaginaire</span></a>
+      <nav aria-label="Menu principal">
+        <ul class="menu">
+          <!-- aria-current="page" = la page où l'on se trouve (soulignée en vert) -->
+          <li><a href="index.html" aria-current="page">Accueil</a></li>
+          <li><a href="realisations.html">Réalisations</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <!-- ========== ACCUEIL : la « vitrine » en haut de page ========== -->
+    <section class="accueil">
+      <div class="conteneur accueil__grille">
+        <div>
+          <!-- Un seul h1 par page -->
+          <h1>Menuisier à Perros-Guirec, du sur-mesure en bois</h1>
+          <p class="accroche">Escaliers, cuisines, placards, fenêtres et terrasses : conçus et fabriqués dans notre atelier, posés chez vous dans tout le Trégor.</p>
+          <div class="boutons">
+            <!-- "tel:" lance l'appel sur téléphone -->
+            <a class="bouton bouton--plein" href="tel:+33261915678">Appeler le 02 61 91 56 78</a>
+            <a class="bouton bouton--contour" href="contact.html">Demander un devis</a>
+          </div>
+        </div>
+        <!-- Image principale : width/height évitent que la page « saute » au chargement.
+             Pas de loading="lazy" ici : c'est la première image visible. -->
+        <img class="accueil__image" src="images/accueil.svg" width="800" height="600"
+             alt="Illustration d'un établi de menuisier (emplacement photo de démonstration)">
+      </div>
+    </section>
+
+    <!-- ========== SERVICES : 6 cartes ========== -->
+    <section class="section section--lin" aria-labelledby="titre-services">
+      <div class="conteneur">
+        <h2 id="titre-services" class="titre-trait">Nos services</h2>
+        <p class="intro">Du neuf comme de la rénovation, pour les particuliers et les commerces.</p>
+
+        <!-- Liste de cartes : ul/li = une vraie liste pour les lecteurs d'écran -->
+        <ul class="services">
+          <li class="service">
+            <h3>Escaliers</h3>
+            <p>Droits, quart tournant ou suspendus, en chêne, hêtre ou frêne.</p>
+          </li>
+          <li class="service">
+            <h3>Cuisines</h3>
+            <p>Façades, plans de travail et rangements adaptés à votre pièce.</p>
+          </li>
+          <li class="service">
+            <h3>Placards et dressings</h3>
+            <p>Sous escalier, sous pente ou en niche : chaque centimètre est utilisé.</p>
+          </li>
+          <li class="service">
+            <h3>Fenêtres et portes</h3>
+            <p>Fabrication, remplacement et réparation de menuiseries en bois.</p>
+          </li>
+          <li class="service">
+            <h3>Terrasses</h3>
+            <p>Terrasses et bardages en bois adaptés au climat du bord de mer.</p>
+          </li>
+          <li class="service">
+            <h3>Meubles sur mesure</h3>
+            <p>Bibliothèques, bureaux, banquettes : des meubles faits pour votre intérieur.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== FAÇON DE TRAVAILLER : 4 étapes numérotées ========== -->
+    <section class="section" aria-labelledby="titre-etapes">
+      <div class="conteneur">
+        <h2 id="titre-etapes" class="titre-trait">Comment se passe un projet</h2>
+        <!-- ol = liste numérotée ; les numéros ronds sont dessinés en CSS -->
+        <ol class="etapes">
+          <li><strong>Visite</strong> On vient voir la pièce et on prend les mesures.</li>
+          <li><strong>Devis</strong> Vous recevez un devis détaillé avec plan et choix du bois.</li>
+          <li><strong>Fabrication</strong> Tout est préparé à l'atelier.</li>
+          <li><strong>Pose</strong> Installation chez vous, chantier laissé propre.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== ZONE D'INTERVENTION + HORAIRES (fond foncé) ========== -->
+    <section class="section section--fonce">
+      <div class="conteneur deux-colonnes">
+        <div>
+          <h2>Zone d'intervention</h2>
+          <!-- Les communes en texte : utile pour le référencement local -->
+          <ul class="liste-simple">
+            <li>Perros-Guirec</li>
+            <li>Lannion</li>
+            <li>Trégastel</li>
+            <li>Pleumeur-Bodou</li>
+            <li>Trébeurden</li>
+          </ul>
+          <p>Autres communes du Trégor : nous consulter.</p>
+        </div>
+        <div>
+          <h2>Horaires de l'atelier</h2>
+          <!-- Horaires en texte (pas en image) : lisibles par Google et les lecteurs d'écran -->
+          <table class="horaires">
+            <caption class="visuellement-cache">Horaires de l'atelier</caption>
+            <tbody>
+              <tr><th scope="row">Lundi – Vendredi</th><td>8 h 00 – 12 h 00 et 13 h 30 – 17 h 30</td></tr>
+              <tr><th scope="row">Samedi</th><td>Sur rendez-vous</td></tr>
+              <tr><th scope="row">Dimanche</th><td>Fermé</td></tr>
+            </tbody>
+          </table>
+          <address>
+            L'Établi Imaginaire<br>
+            2 rue de l'Exemple<br>
+            22700 Perros-Guirec
+          </address>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== APPEL À L'ACTION : donner envie de voir la suite ========== -->
+    <section class="section appel">
+      <div class="conteneur">
+        <h2>Un projet en tête ?</h2>
+        <p>Regardez quelques réalisations ou décrivez-nous votre projet : nous vous rappelons pour fixer une visite.</p>
+        <div class="boutons">
+          <a class="bouton bouton--contour" href="realisations.html">Voir les réalisations</a>
+          <a class="bouton bouton--plein" href="contact.html">Nous contacter</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== PIED DE PAGE (identique sur toutes les pages) ========== -->
+  <footer class="pied">
+    <div class="conteneur">
+      <p>© 2026 L'Établi Imaginaire – entreprise fictive, site de démonstration.</p>
+      <p>
+        <a href="mentions-legales.html">Mentions légales</a> ·
+        Site réalisé par Tom ([À COMPLÉTER : lien vers ta page « Tom – sites web »])
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

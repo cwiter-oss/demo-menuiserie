@@ -1,0 +1,525 @@
+/* =========================================================
+   style.css – L'Établi Imaginaire (site de démonstration)
+   Direction « Bois naturel » : sable, bois clair, vert olive.
+   Un seul fichier CSS pour les 4 pages du site.
+   Méthode « mobile d'abord » : les styles de base visent le
+   téléphone, puis les @media élargissent pour tablette et PC.
+   ========================================================= */
+
+/* ---------- 1. Variables : couleurs et polices ----------
+   Changer une valeur ici la change sur tout le site. */
+:root {
+  --sable: #f7f2e8;        /* fond principal */
+  --lin: #ece3d2;          /* fond des sections claires et des cartes d'images */
+  --bois: #c9a27a;         /* accents décoratifs (bordures, traits) */
+  --bois-fonce: #7a5230;   /* liens */
+  --olive: #4f5d2f;        /* boutons (contraste élevé avec le blanc) */
+  --olive-fonce: #2f3820;  /* fond des sections foncées */
+  --encre: #2e2a24;        /* texte principal */
+  --blanc: #ffffff;
+  --police-titre: Georgia, "Times New Roman", serif;  /* polices déjà installées : rien à télécharger */
+  --police-texte: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --arrondi: 8px;
+}
+
+/* ---------- 2. Remise à zéro légère ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* la largeur inclut les marges intérieures */
+}
+
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--encre);
+  background: var(--sable);
+}
+
+img {
+  max-width: 100%; /* une image ne dépasse jamais de son bloc */
+  height: auto;
+  display: block;
+}
+
+h1, h2, h3 {
+  font-family: var(--police-titre);
+  font-weight: normal;
+  line-height: 1.2;
+  margin: 0 0 .6em;
+}
+
+a {
+  color: var(--bois-fonce);
+}
+
+/* Contour visible au clavier (accessibilité) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--bois);
+  outline-offset: 3px;
+}
+
+/* ---------- 3. Outils de mise en page ---------- */
+.conteneur {
+  width: min(100% - 2rem, 1100px); /* largeur limitée et centrée */
+  margin-inline: auto;
+}
+
+.section {
+  padding: 3.5rem 0;
+}
+
+.section--lin {
+  background: var(--lin);
+}
+
+.intro {
+  margin-top: -.3em;
+  margin-bottom: 2rem;
+  max-width: 60ch;
+}
+
+/* Petit trait décoratif couleur bois sous les titres h2 */
+.titre-trait::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin-top: .5rem;
+  background: var(--bois);
+  border-radius: 2px;
+}
+
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Lien « Aller au contenu » : apparaît avec la touche Tab */
+.lien-evitement {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--olive-fonce);
+  color: var(--blanc);
+  padding: .5rem 1rem;
+  z-index: 10;
+}
+.lien-evitement:focus {
+  left: 1rem;
+}
+
+/* ---------- 4. Bandeau « site de démonstration » ---------- */
+.bandeau-demo {
+  background: var(--olive-fonce);
+  color: var(--sable);
+  text-align: center;
+  font-size: .9rem;
+  padding: .5rem 1rem;
+}
+
+/* ---------- 5. En-tête et menu ---------- */
+.entete {
+  background: var(--sable);
+  border-bottom: 3px solid var(--bois);
+  position: sticky; /* reste visible en haut quand on fait défiler */
+  top: 0;
+  z-index: 5;
+}
+
+.entete__ligne {
+  display: flex;
+  flex-wrap: wrap; /* sur petit écran, le menu passe à la ligne */
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .8rem 0;
+}
+
+.logo {
+  font-family: var(--police-titre);
+  font-size: 1.4rem;
+  color: var(--encre);
+  text-decoration: none;
+}
+.logo span {
+  color: var(--olive);
+  font-style: italic;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+}
+.menu a {
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--encre);
+  padding: .4rem 0; /* zone de clic plus grande pour le doigt */
+  border-bottom: 3px solid transparent;
+}
+.menu a:hover {
+  border-bottom-color: var(--bois);
+}
+/* Page en cours : aria-current="page" dans le HTML */
+.menu a[aria-current="page"] {
+  color: var(--olive);
+  border-bottom-color: var(--olive);
+}
+
+/* ---------- 6. Boutons ---------- */
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+  margin-top: 1.5rem;
+}
+
+.bouton {
+  display: inline-block;
+  padding: .85rem 1.4rem;
+  border-radius: var(--arrondi);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  border: 2px solid var(--olive);
+  cursor: pointer;
+  transition: transform .15s;
+}
+.bouton:hover {
+  transform: translateY(-2px);
+}
+.bouton--plein {
+  background: var(--olive);
+  color: var(--blanc);
+}
+.bouton--contour {
+  background: transparent;
+  color: var(--olive);
+}
+.bouton--clair {
+  background: var(--sable);
+  color: var(--olive-fonce);
+  border-color: var(--sable);
+}
+
+/* ---------- 7. Bloc d'accueil (haut de page) ---------- */
+.accueil {
+  padding: 2.5rem 0 3rem;
+}
+
+.accueil__grille {
+  display: grid;
+  gap: 2rem; /* téléphone : texte puis image, l'un sous l'autre */
+}
+
+.accueil h1 {
+  font-size: clamp(2rem, 6vw, 3.1rem); /* taille qui s'adapte à l'écran */
+}
+
+.accroche {
+  font-size: 1.15rem;
+  max-width: 42ch;
+}
+
+.accueil__image {
+  border-radius: var(--arrondi);
+  border: 6px solid var(--blanc);
+  box-shadow: 0 10px 30px rgba(46, 42, 36, .12);
+}
+
+/* Petit bandeau de titre pour les pages intérieures */
+.titre-page {
+  background: var(--lin);
+  padding: 2.5rem 0 2rem;
+  border-bottom: 1px solid var(--bois);
+}
+.titre-page h1 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+}
+.titre-page p {
+  margin: 0;
+  max-width: 60ch;
+}
+
+/* ---------- 8. Cartes de services ---------- */
+.services {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1.2rem; /* téléphone : une carte par ligne */
+}
+
+.service {
+  background: var(--blanc);
+  border-left: 5px solid var(--bois);
+  border-radius: var(--arrondi);
+  padding: 1.2rem 1.4rem;
+}
+.service h3 {
+  font-size: 1.3rem;
+  margin-bottom: .3em;
+}
+.service p {
+  margin: 0;
+}
+
+/* ---------- 9. Liste « Notre façon de travailler » ---------- */
+.etapes {
+  counter-reset: etape; /* compteur automatique 1, 2, 3… */
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1.2rem;
+}
+.etapes li {
+  counter-increment: etape;
+  position: relative;
+  padding-left: 3.4rem;
+}
+.etapes li::before {
+  content: counter(etape);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--olive);
+  color: var(--blanc);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.etapes strong {
+  display: block;
+}
+
+/* ---------- 10. Galerie de réalisations ---------- */
+.galerie {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1.5rem; /* téléphone : une image par ligne */
+}
+
+.galerie figure {
+  margin: 0;
+  background: var(--blanc);
+  border-radius: var(--arrondi);
+  overflow: hidden; /* l'image suit les coins arrondis */
+  box-shadow: 0 4px 14px rgba(46, 42, 36, .08);
+}
+.galerie figcaption {
+  padding: .9rem 1.2rem 1.1rem;
+}
+.galerie figcaption strong {
+  display: block;
+  font-family: var(--police-titre);
+  font-weight: normal;
+  font-size: 1.2rem;
+}
+
+/* ---------- 11. Section foncée (zone d'intervention, horaires) ---------- */
+.section--fonce {
+  background: var(--olive-fonce);
+  color: var(--sable);
+}
+.section--fonce h2 {
+  color: var(--bois);
+}
+.section--fonce a:not(.bouton) {
+  color: var(--sable);
+}
+
+.deux-colonnes {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.horaires {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 440px;
+  margin-bottom: 1.2rem; /* espace avant l'adresse */
+}
+.horaires th,
+.horaires td {
+  text-align: left;
+  padding: .55rem 0;
+  border-bottom: 1px solid rgba(201, 162, 122, .45);
+}
+.horaires th {
+  font-weight: 600;
+  padding-right: 1rem;
+}
+
+address {
+  font-style: normal; /* le navigateur met l'adresse en italique par défaut */
+  font-size: 1.1rem;
+}
+
+.liste-simple {
+  padding-left: 1.2rem;
+}
+.liste-simple li {
+  margin-bottom: .3rem;
+}
+
+/* Espace au-dessus d'un 2e titre dans une même colonne (page Contact) */
+p + .titre-trait {
+  margin-top: 2.5rem;
+}
+
+/* ---------- 12. Formulaire de contact ---------- */
+.formulaire {
+  background: var(--blanc);
+  border-radius: var(--arrondi);
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.champ label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: .3rem;
+}
+
+.champ input,
+.champ textarea {
+  width: 100%;
+  font: inherit;
+  padding: .7rem .8rem;
+  border: 2px solid #b8ab96; /* bordure assez foncée pour être bien visible */
+  border-radius: 6px;
+  background: var(--sable);
+  color: var(--encre);
+}
+
+.champ textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.aide {
+  font-size: .9rem;
+  margin: 0;
+}
+
+/* Mention RGPD sous le formulaire */
+.mention-rgpd {
+  font-size: .85rem;
+  margin: 0;
+  color: #4a443b;
+}
+
+/* Message affiché après l'envoi (démo) */
+.message-demo {
+  background: var(--lin);
+  border-left: 5px solid var(--olive);
+  padding: .8rem 1rem;
+  margin: 0;
+}
+
+/* ---------- 13. Bandeau d'appel à l'action ---------- */
+.appel {
+  text-align: center;
+}
+.appel p {
+  max-width: 50ch;
+  margin-inline: auto;
+}
+.appel .boutons {
+  justify-content: center;
+}
+
+/* ---------- 14. Pied de page ---------- */
+.pied {
+  background: var(--lin);
+  border-top: 3px solid var(--bois);
+  padding: 1.5rem 0;
+  font-size: .9rem;
+  text-align: center;
+}
+.pied p {
+  margin: .3rem 0;
+}
+
+/* ---------- 15. Pages de texte (mentions légales) ---------- */
+.page-texte {
+  padding: 2.5rem 0 3.5rem;
+  max-width: 760px;
+}
+.page-texte h2 {
+  margin-top: 2rem;
+  font-size: 1.3rem;
+}
+
+/* =========================================================
+   16. Tablette (≥ 700 px)
+   ========================================================= */
+@media (min-width: 700px) {
+  .services {
+    grid-template-columns: repeat(2, 1fr); /* 2 cartes côte à côte */
+  }
+  .galerie {
+    grid-template-columns: repeat(2, 1fr); /* 2 images par ligne */
+  }
+  .deux-colonnes {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* =========================================================
+   17. Ordinateur (≥ 960 px)
+   ========================================================= */
+@media (min-width: 960px) {
+  .accueil {
+    padding: 4.5rem 0;
+  }
+  .accueil__grille {
+    grid-template-columns: 1.1fr 1fr; /* texte à gauche, image à droite */
+    align-items: center;
+  }
+  .services {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .galerie {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .etapes {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .contact-grille {
+    grid-template-columns: 1fr 1.2fr; /* coordonnées | formulaire */
+  }
+  .section {
+    padding: 5rem 0;
+  }
+}
+
+/* Respecte le réglage « réduire les animations » */
+@media (prefers-reduced-motion: reduce) {
+  .bouton {
+    transition: none;
+  }
+}
